@@ -65,3 +65,44 @@
 button.odkaz{font:inherit;color:inherit;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;border:0;padding:0 0 var(--sp-1);cursor:pointer}
 .pata-cta .h2{max-width:14ch}.pata-cta .h2 .kurziva{display:block}
 .pole{min-width:0}.pole input,.pole select,.pole textarea{min-width:0;width:100%;box-sizing:border-box}
+
+/*econ-2312*/.btn-obd{border-radius:8px;justify-content:center;text-align:center}
+.btn-obrys{background:transparent;color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}
+.btn-obrys:hover{background:var(--accent);color:#fafafa}
+.prevzatie-tl,.hlava-tl{display:flex;flex-wrap:wrap;gap:var(--sp-4)}
+.dvojstlpec .txt .prevzatie-tl{font-size:inherit;margin-top:var(--sp-6)}
+.omne-foto{border-radius:var(--r-md);overflow:hidden;aspect-ratio:4/5;background:var(--bg-2)}
+.omne-foto img{display:block;width:100%;height:100%;object-fit:cover}
+.hlava~.sekcia,.sekcia.tesna{--section-y:clamp(56px,6.4vw,92px)}
+.tesna .dvojstlpec{gap:var(--sp-7) var(--sp-8)}
+.hlava.nizka{height:54svh;min-height:430px}
+.hlava.nizka .hero-obsah{padding-bottom:clamp(32px,6vh,56px)}
+.hlava.hlava-kontakt .hero-obsah .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--sp-7);align-items:end}
+.hlava-tl{flex-direction:column;align-items:stretch;margin:0}
+.hlava-tl .btn-svetle{color:var(--ink)}
+.hlava.hlava-sluzby{height:auto;min-height:100svh;display:flex;align-items:center}
+.hlava-sluzby .hero-zaves{background:linear-gradient(90deg,rgba(20,23,31,.62),rgba(20,23,31,.3) 60%,rgba(20,23,31,.2)),linear-gradient(180deg,rgba(20,23,31,.4),rgba(20,23,31,0) 20%)}
+.hlava.hlava-sluzby .hero-obsah{position:relative;inset:auto;width:100%;padding-block:104px 40px}
+.hlava.hlava-sluzby .hero-obsah .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:var(--sp-8);align-items:center}
+.spracujem{background:var(--bg);color:var(--ink);border-radius:var(--r-md);padding:var(--sp-6) var(--sp-6) var(--sp-5);box-shadow:0 30px 70px -30px rgba(10,12,18,.6)}
+.spracujem .index{margin-top:var(--sp-4)}
+.spracujem .index li:last-child{border-bottom:0}
+.spracujem .index a{grid-template-columns:32px minmax(0,1fr) 24px;padding-block:var(--sp-4)}
+.spracujem .index .n{font-size:clamp(24px,16px + 1vw,32px)}
+.spracujem .index .d{font-size:15px;line-height:1.45;margin-top:4px}
+.sekcia.cennik-uvod{padding-top:120px;padding-bottom:var(--sp-7)}
+.cennik-uvod .dvojstlpec{gap:var(--sp-5) var(--sp-8)}
+.pole-suhlas a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.pole-suhlas+.chyba{margin-top:calc(var(--sp-3) * -1)}
+@media (max-width:899px){
+.prevzatie-tl{flex-direction:column}
+.prevzatie-tl .btn{width:100%}
+.hlava.nizka{min-height:380px}
+.hlava.hlava-kontakt{height:auto;min-height:56svh;display:flex;align-items:flex-end}
+.hlava.hlava-kontakt .hero-obsah{position:relative;inset:auto;width:100%;padding-top:112px}
+.hlava.hlava-kontakt .hero-obsah .wrap,.hlava.hlava-sluzby .hero-obsah .wrap{grid-template-columns:1fr;gap:var(--sp-6)}
+.hlava.hlava-sluzby .hero-obsah{padding-block:112px var(--sp-5)}
+.spracujem{padding:var(--sp-5) var(--sp-5) var(--sp-3)}
+.sekcia.cennik-uvod{padding-top:104px;padding-bottom:var(--sp-6)}
+.cennik-uvod .dvojstlpec .txt p{font-size:16px}
+}

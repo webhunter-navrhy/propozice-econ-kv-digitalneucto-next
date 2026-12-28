@@ -1,5 +1,5 @@
 (function(){
-  var KEY='econ-cookies', BASE='/propozice-econ-kv-digitalneucto-next';
+  var KEY='econ-cookies', BASE='';
   function ulozene(){try{return localStorage.getItem(KEY)}catch(e){return null}}
   function uloz(v){try{localStorage.setItem(KEY,JSON.stringify({volba:v,cas:new Date().toISOString()}))}catch(e){}}
   function lista(){
@@ -30,23 +30,25 @@
     if(!meno){hlas('Prosím, vyplňte meno alebo názov firmy.','chyba');f.elements.meno.focus();return;}
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)){hlas('Prosím, zadajte platný e-mail, aby sme vám mohli poslať ponuku.','chyba');f.elements.email.focus();return;}
     if(f.elements.suhlas&&!f.elements.suhlas.checked){hlas('Prosím, zaškrtnite súhlas so spracovaním osobných údajov.','chyba');f.elements.suhlas.focus();return;}
-    var r=[
-      'Meno / firma: '+meno,
-      'E-mail: '+mail,
-      'Telefón: '+(f.elements.telefon.value.trim()||'–'),
-      'Právna forma: '+f.elements.forma.value,
-      'DPH: '+f.elements.dph.value,
-      'Počet účtovných položiek mesačne: '+f.elements.doklady.value,
-      'Zamestnanci: '+f.elements.zamestnanci.value,
-      'Prevzatie od iného účtovníka: '+(f.elements.prechod.checked?'áno':'nie'),
-      '',
-      'Poznámka:',
-      f.elements.poznamka.value.trim()||'–',
-      '',
-      'Súhlas so spracovaním osobných údajov: áno'
-    ].join('\n');
-    var url='mailto:econkv@gmail.com?subject='+encodeURIComponent('Dopyt na cenovú ponuku – DigitálneÚčto.sk')+'&body='+encodeURIComponent(r);
-    hlas('Otvára sa váš e-mailový program s pripraveným dopytom. Potom ho už len odošlite.','ok');
-    window.location.href=url;
+    var tl=f.querySelector('button[type=submit]');
+    if(tl.disabled)return;
+    tl.disabled=true; hlas('Odosielam…','');
+    fetch('https://webhunter-admin.webhunter.workers.dev/api/digitalneucto/form',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:'kontakt',page:location.href,fields:{
+      'Meno / firma':meno,
+      'E-mail':mail,
+      'Telefón':f.elements.telefon.value.trim(),
+      'Dopyt':'cenová ponuka',
+      'Právna forma':f.elements.forma.value,
+      'DPH':f.elements.dph.value,
+      'Počet účtovných položiek mesačne':f.elements.doklady.value,
+      'Zamestnanci':f.elements.zamestnanci.value,
+      'Prevzatie od iného účtovníka':f.elements.prechod.checked?'áno':'nie',
+      'Poznámka':f.elements.poznamka.value.trim(),
+      'Súhlas so spracovaním osobných údajov':'áno'
+    }})}).then(function(o){return o.json().catch(function(){return {}}).then(function(d){
+      if(!o.ok)throw new Error(o.status===400&&d.error?d.error:'');
+      f.reset();hlas('Ďakujeme, dopyt sme dostali. Ozveme sa Vám s cenovou ponukou.','ok');
+    })}).catch(function(x){hlas(x.message&&!/fetch|load|network/i.test(x.message)?x.message:'Dopyt sa nepodarilo odoslať. Napíšte nám, prosím, na econkv@gmail.com.','chyba')})
+      .then(function(){tl.disabled=false});
   });
 })();
